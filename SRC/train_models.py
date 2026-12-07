@@ -99,3 +99,18 @@ coef = pd.DataFrame({
 }, index=X.columns).round(3)
 print("\nHệ số hồi quy (đã chuẩn hóa):")
 print(coef)
+# 11. Demo: dự đoán cho một cấu hình thiết kế cụ thể
+demo = pd.DataFrame([{
+    "X1": 0.90, "X2": 563.5, "X3": 318.5, "X4": 122.5,
+    "X5": 7.0, "X6": 3, "X7": 0.25, "X8": 2,
+}])
+demo = pd.get_dummies(demo, columns=["X6", "X8"], dtype=float)
+demo = demo.reindex(columns=X.columns, fill_value=0.0)  # khớp đúng cột lúc huấn luyện
+demo_s = scaler.transform(demo)
+print("\nDemo cấu hình thiết kế:")
+print(f"Linear Regression dự đoán Y1 = {lin.predict(demo_s)[0]:.2f}")
+print(f"Ridge dự đoán Y1 = {ridge.predict(demo_s)[0]:.2f}")
+# 12. Đối chiếu demo với dữ liệu mô phỏng thực tế
+mask = (df["X1"] == 0.90) & (df["X7"] == 0.25) & (df["X8"] == 2) & (df["X6"] == 3)
+print("\nY1 thực tế của cấu hình demo trong dữ liệu:")
+print(df.loc[mask, ["X1", "X7", "X8", "X6", "Y1"]])
