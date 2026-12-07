@@ -105,7 +105,7 @@ demo = pd.DataFrame([{
     "X5": 7.0, "X6": 3, "X7": 0.25, "X8": 2,
 }])
 demo = pd.get_dummies(demo, columns=["X6", "X8"], dtype=float)
-demo = demo.reindex(columns=X.columns, fill_value=0.0)  # khớp đúng cột lúc huấn luyện
+demo = demo.reindex(columns=X.columns, fill_value=0.0)
 demo_s = scaler.transform(demo)
 print("\nDemo cấu hình thiết kế:")
 print(f"Linear Regression dự đoán Y1 = {lin.predict(demo_s)[0]:.2f}")
