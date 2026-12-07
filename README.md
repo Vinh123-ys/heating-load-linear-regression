@@ -67,7 +67,15 @@ Cấu hình thiết kế: X1 = 0.90, X2 = 563.5, X3 = 318.5, X4 = 122.5, X5 = 7.
 | Ridge | 30.89 |
 | Giá trị mô phỏng trong dữ liệu | 33.27 |
 
-## 7. Hạn chế
+## 7. Ưu điểm
+
+- **Độ chính xác tốt:** R² ≈ 0.93 trên tập test, sai số trung bình (MAE) khoảng 1.9 trên thang Y1 từ 6 đến 43. RMSE chỉ bằng khoảng 26% độ lệch chuẩn của Y1 (10.09).
+- **Đơn giản, dễ diễn giải:** mỗi hệ số hồi quy cho biết ảnh hưởng của một đặc trưng đến Y1. Kết quả phù hợp với phân tích dữ liệu: hình dạng nhà (X1 đến X5) ảnh hưởng mạnh, hướng nhà (X6) gần như không ảnh hưởng.
+- **Huấn luyện và dự đoán nhanh:** chạy trong vài giây, không cần phần cứng mạnh.
+- **Quy trình đúng chuẩn:** không dùng Y2 làm đặc trưng, chia dữ liệu độc lập, chọn alpha bằng validation, chuẩn hóa chỉ fit trên tập train nên tránh rò rỉ thông tin.
+- **Ridge xử lý đa cộng tuyến:** độ chính xác tương đương Linear Regression nhưng các hệ số của nhóm X1, X2, X4, X5 ổn định hơn (ví dụ X1 từ -6.91 xuống -5.57).
+
+## 8. Hạn chế
 
 - Dữ liệu hoàn toàn do mô phỏng, chỉ gồm 12 hình dạng nhà cơ bản, nên kết quả không đại diện cho công trình thực.
 - Phần dư cho thấy quan hệ giữa đặc trưng và Y1 không hoàn toàn tuyến tính.
