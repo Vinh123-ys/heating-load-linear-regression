@@ -10,7 +10,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 ROOT = Path(__file__).resolve().parent.parent
 df = pd.read_excel(ROOT / "Data" / "ENB2012_data.xlsx")
 
-# 1. Chỉ dự đoán Y1, KHÔNG đưa Y2 vào X
+# 1. Dự đoán Y1
 y = df["Y1"]
 X = df[["X1", "X2", "X3", "X4", "X5", "X6", "X7", "X8"]]
 
@@ -92,7 +92,7 @@ plt.tight_layout()
 plt.savefig(ROOT / "Report" / "residuals.png", dpi=150)
 plt.show()
 
-# 10. Hệ số hồi quy (để so sánh Linear và Ridge)
+# 10. Hệ số hồi quy ( so sánh Linear và Ridge)
 coef = pd.DataFrame({
     "Linear": lin.coef_,
     "Ridge": ridge.coef_,
