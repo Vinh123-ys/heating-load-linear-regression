@@ -1,0 +1,7 @@
+du_lieu,lr,phan_ky,so_vong_lap,hoi_tu
+đã chuẩn hóa,0.01,False,100000,False
+đã chuẩn hóa,0.05,False,23929,True
+đã chuẩn hóa,0.1,False,11962,True
+đã chuẩn hóa,0.2,False,5979,True
+chưa chuẩn hóa,1e-06,False,100000,False
+chưa chuẩn hóa,1e-07,False,100000,False
