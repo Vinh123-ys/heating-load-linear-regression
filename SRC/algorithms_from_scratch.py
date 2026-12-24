@@ -17,7 +17,6 @@ print("X2 = X3 + 2*X4 ?", np.allclose(df["X2"], df["X3"] + 2 * df["X4"]))
 print("Hạng của X:", np.linalg.matrix_rank(X.to_numpy()), "trên", X.shape[1], "cột")
 
 X_train, X_temp, y_train, y_temp = train_test_split(X, y, test_size=0.30, random_state=42)
-X_train, X_temp, y_train, y_temp = train_test_split(X, y, test_size=0.30, random_state=42)
 X_val, X_test, y_val, y_test = train_test_split(X_temp, y_temp, test_size=0.50, random_state=42)
 
 scaler = StandardScaler()
