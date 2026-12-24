@@ -13,6 +13,7 @@ df = pd.read_excel(ROOT / "Data" / "ENB2012_data.xlsx")
 # 1. Dự đoán Y1
 y = df["Y1"]
 X = df[["X1", "X2", "X3", "X4", "X5", "X6", "X7", "X8"]]
+assert "Y2" not in X.columns and "Y1" not in X.columns
 
 # 2. One-Hot Encoding cho X6 (orientation) và X8 (glazing distribution)
 X = pd.get_dummies(X, columns=["X6", "X8"], drop_first=True, dtype=float)
@@ -63,33 +64,32 @@ print("\nKết quả trên tập test:")
 print(results)
 results.to_csv(ROOT / "Report" / "metrics_test.csv")
 
-# 8. Biểu đồ 1: thực tế vs dự đoán (mô hình tốt hơn theo RMSE)
-best_model = lin if results.iloc[0]["RMSE"] <= results.iloc[1]["RMSE"] else ridge
-best_name = results.index[0] if best_model is lin else results.index[1]
-pred = best_model.predict(X_test_s)
-
-plt.figure(figsize=(6, 6))
-plt.scatter(y_test, pred, alpha=0.7)
+# 8-9. Biểu đồ trên tập test cho CẢ HAI mô hình (không dùng test để chọn mô hình)
+models = {"Linear Regression": lin, f"Ridge (alpha={best_alpha})": ridge}
 lims = [y.min(), y.max()]
-plt.plot(lims, lims, "r--", label="Dự đoán lý tưởng (y = x)")
-plt.xlabel("Y1 thực tế")
-plt.ylabel("Y1 dự đoán")
-plt.title(f"Thực tế vs dự đoán - {best_name}")
-plt.legend()
-plt.tight_layout()
-plt.savefig(ROOT / "Report" / "actual_vs_predicted.png", dpi=150)
-plt.show()
+fig1, ax1 = plt.subplots(1, 2, figsize=(11, 5))
+fig2, ax2 = plt.subplots(1, 2, figsize=(11, 5), sharey=True)
 
-# 9. Biểu đồ 2: phần dư
-residuals = y_test - pred
-plt.figure(figsize=(6, 5))
-plt.scatter(pred, residuals, alpha=0.7)
-plt.axhline(0, color="r", linestyle="--")
-plt.xlabel("Y1 dự đoán")
-plt.ylabel("Phần dư (thực tế - dự đoán)")
-plt.title(f"Phân tích phần dư - {best_name}")
-plt.tight_layout()
-plt.savefig(ROOT / "Report" / "residuals.png", dpi=150)
+for i, (name, model) in enumerate(models.items()):
+    pred = model.predict(X_test_s)
+
+    # Biểu đồ thực tế - dự đoán
+    ax1[i].scatter(y_test, pred, alpha=0.7)
+    ax1[i].plot(lims, lims, "r--", label="Dự đoán lý tưởng (y = x)")
+    ax1[i].set(title=name, xlabel="Y1 thực tế", ylabel="Y1 dự đoán")
+    ax1[i].legend()
+
+    # Biểu đồ phần dư
+    ax2[i].scatter(pred, y_test - pred, alpha=0.7)
+    ax2[i].axhline(0, color="r", linestyle="--")
+    ax2[i].set(title=name, xlabel="Y1 dự đoán", ylabel="Phần dư (thực tế - dự đoán)")
+
+fig1.suptitle("Thực tế vs dự đoán trên tập test")
+fig1.tight_layout()
+fig1.savefig(ROOT / "Report" / "actual_vs_predicted.png", dpi=150)
+fig2.suptitle("Phân tích phần dư trên tập test")
+fig2.tight_layout()
+fig2.savefig(ROOT / "Report" / "residuals.png", dpi=150)
 plt.show()
 
 # 10. Hệ số hồi quy ( so sánh Linear và Ridge)
